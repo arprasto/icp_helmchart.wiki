@@ -6,9 +6,98 @@ In this blog we will discuss about how to transform your web-app to a helm chart
 We are not going to bind any Watson service here since it is private cloud which is hosted in your premises and not on public IBM Cluster. Therefore in case if you want to integrate any IBM Cloud service, you need to do that using conventional api call mechanism. For reference you can look into [this](https://github.com/arprasto/IBMPublicClusterHelmChart)
 
 ## Prerequisite
-1. You must have private cluster either through ICP or on Public IBM Cluster. If you are new to ICP than first complete [this](https://www.ibm.com/cloud/garage/tutorials/cloudnative-microservices-cloud-private) short exercise  to get familiar with ICP. or else browse to your IBM Cloud dashboard -> Containers -> [create cluster](https://console.bluemix.net/containers-kubernetes/catalog/cluster/create). 
-2. Go through [this](https://console.bluemix.net/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster. After completing this step you will be having **kubectl** and **bx** command configured.
-3. (_this step is only for ICP users_) login to your ICP dashboard Command Line Tools -> Cloud Private CLI. Download and install **bx pr** command.
+1. Install docker in your dev environment and create a 
+2. You must have private cluster either through ICP or on Public IBM Cluster. If you are new to ICP than first complete [this](https://www.ibm.com/cloud/garage/tutorials/cloudnative-microservices-cloud-private) short exercise  to get familiar with ICP. or else browse to your IBM Cloud dashboard -> Containers -> [create cluster](https://console.bluemix.net/containers-kubernetes/catalog/cluster/create). 
+3. Go through [this](https://console.bluemix.net/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster. After completing this step you will be having **kubectl** and **bx** command configured.
+4. (_this step is only for ICP users_) login to your ICP dashboard Command Line Tools -> Cloud Private CLI. Download and install **bx pr** command.
 
-## Making the Helm chart
-1. 
+## Build the Docker image
+1. First create your web-app and create Docker file in same directory. For example please check [icp_helmchart](https://github.com/arprasto/icp_helmchart) dir which contains Dockerfile and application dependent contents.
+
+icp_helmchart<br/>
+      |<br/>
+      |______templates/<br/>
+      |<br/>
+      |______Dockerfile<br/>
+      |<br/>
+      |______app.py<br/>
+      |<br/>
+      |______requirements.txt<br/>
+      .<br/>
+      .<br/>
+    Here app.py runs a simple Flask based web-app with port as 6111.
+2. First build the docker image and push it to public/private docker repository from where it should be pulled without any issue. To build the docker image checkout this git repository and goto icp_helmchart. Execute below command:
+`docker image build -t <docker_username>/<docker-image-name>:<docker-image-tag> .`
+in my case i have given arprasto/userinfoicphelmchart:v1
+
+3. push locally built docker image to docker cloud repo using `docker push <docker_username>/<docker-image-name>:<tag>`
+
+## Prepare the Helm chart
+1. Update below properties in (values.yaml)[https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/values.yaml] file:
+
+* `image.repository: <docker_username>/<docker-image-name>`
+* `image.tag: <docker-image-tag>`
+* `service.internalPort: 6111`
+* `service.externalPort: 6111`
+* `service.nodeport: 31000` this port will be exposed to svc to navigate your app home page through web-browser.
+
+### note:
+service.internalPort && service.externalPort should be similar to port specified in app.py. [How it is co-related!!](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/)
+
+2. goto the [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm --debug install icphelmchart --dry-run` and check all values appeared properly as per [this](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/) document.<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_9.png)<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_10.png)
+
+## Deploy helmchart into IBM private cluster
+1. goto your IBM Cloud dashboard and check the region in which you have created the cluster:<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_11.png)<br/>
+
+2. run `bx regions` to check the api endpoints of it:<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_12.png)<br/>
+
+3. run `bx login <api-end-point>`
+
+4. run `bx cs clusters` to make sure you have successfully connected to your private cluster. Note down <cluster-name>
+
+5. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm install icphelmchart`.
+This will install your helmchart into your cluster.
+
+6. To check the running status of helmchart run `kubectl get all|grep icphelmchart`<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_13.png)<br/>
+
+     If your pod is not in running state than check the root cause of it by running `kubectl --tail=1000 logs <pod-id>`. For example in above screenshot i can see the logs by running `kubectl --tail=1000 logs icphelmchart-b8c8dbb45-bks8n`
+
+7. run `bx cs worker <cluster-name>` to check public and private ip of your cluster.<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_14.png)<br/>
+
+8. now go to your web browser and navigate to web-app home page through `http://<worker-public-ip>:<nodeport>`
+
+
+## Deploy helm chart into ICP
+1. goto your parent directory one before helming directory
+for example in my case
+ 
+icp_helmchart/ <br/>
+         |<br/>
+         |_____ helmrepo/        <------------ this dir will contain helm package and index.yaml <br/>
+         |<br/>
+         |_____ icphelmchart/            <------------- this dir is actual helm chart impl.<br/>
+ 
+2. cd to icp_helmchart and do `helm package icphelmchart`
+      this will build a `<helm-name>.tgz` file.
+3. mv <helm-name>.tgz to helmrepo/
+ 
+4. before next step publish your github repo where you want to push your helm chart. Publish your git repository by going through [this](https://docs.helm.sh/developing_charts/#github-pages-example) guide. for example in my case published directory is https://arprasto.github.io/icp_helmchart/helmrepo/
+ 
+5. now we need to create the index.yaml which will be used to integrate your own helm repo to your ICP. to do this go to your icp_helmchart/ dir and run below cmd:<br/>
+`helm repo index ./helmrepo --url http://<your-published-helm-repo-url-of-git>`<br/>
+ <br/>
+       This will generate an index.yaml file inside your helmrepo/ directory.
+ 
+6.  Push your above changes to github.
+ 
+7. Now to add your own helm dir to ICP, login to ICP dashboard and Manage -> Helm Repositories -> Add Repository. give name and published repo URL and add it.
+ 
+8. Sync Repositories.
+ 
+9. Catalog -> helm chart. Here you will see your helm chart published.
