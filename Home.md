@@ -58,7 +58,7 @@ service.internalPort && service.externalPort should be similar to port specified
 
 3. run `bx login <api-end-point>`
 
-4. run `bx cs clusters` to make sure you have successfully connected to your private cluster. Note down <cluster-name>
+4. run `bx cs clusters` to make sure you have successfully connected to your private cluster. Note down `<cluster-name>`
 
 5. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm install icphelmchart`.
 This will install your helmchart into your cluster.
