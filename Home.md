@@ -34,7 +34,7 @@ in my case i have given arprasto/userinfoicphelmchart:v1
 3. push locally built docker image to docker cloud repo using `docker push <docker_username>/<docker-image-name>:<tag>`
 
 ## Prepare the Helm chart
-1. Update below properties in (values.yaml)[https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/values.yaml] file:
+1. Update below properties in [values.yaml](https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/values.yaml) file:
 
 * `image.repository: <docker_username>/<docker-image-name>`
 * `image.tag: <docker-image-tag>`
