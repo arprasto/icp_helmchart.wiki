@@ -3,7 +3,7 @@
 In this blog we will discuss about how to transform your web-app to a helm chart which can be deployed on IBM Cloud Private(ICP) and/or also on private cluster.
 
 ### Note:
-We are not going to bind any Watson service here since it is private cloud which is hosted in your premises and not on public IBM Cluster. Therefore in case if you want to integrate any IBM Cloud service, you need to do that using conventional api call mechanism. For reference you can look into [this](https://github.com/arprasto/IBMPublicClusterHelmChart)
+We are not going to bind any Watson service here since it is private cloud which is hosted in your premises and not on public IBM Cluster. Therefore in case if you want to integrate any IBM Cloud service, you need to do that using conventional api call mechanism. For reference you can look into [this](https://github.com/arprasto/IBMPublicClusterHelmChart). Alternatively you need to bind the services to your cluster using [these](https://console.bluemix.net/docs/containers/cs_integrations.html#integrations) steps and update the [deployment.yaml](https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/templates/deployment.yaml) accordingly.
 
 ## Prerequisite
 1. Install docker in your dev environment and create an account in [docker](http://docker.com)
