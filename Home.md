@@ -110,7 +110,7 @@ icp_helmchart/ <br/>
 2. `bx pr login`<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_16.png)<br/>
 
-3. `bx pr clusters` this will show the <cluster-name><br/>
+3. `bx pr clusters` this will show the `<cluster-name>`<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_17.png)<br/>
 
 4. `bx pr cluster-config <cluster-name>` <br/>
