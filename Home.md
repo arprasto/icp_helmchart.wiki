@@ -26,6 +26,7 @@ icp_helmchart<br/>
       .<br/>
       .<br/>
     Here app.py runs a simple Flask based web-app with port as 6111.
+
 2. First build the docker image and push it to public/private docker repository from where it should be pulled without any issue. To build the docker image checkout this git repository and goto icp_helmchart. Execute below command:
 `docker image build -t <docker_username>/<docker-image-name>:<docker-image-tag> .`
 in my case i have given arprasto/userinfoicphelmchart:v1
