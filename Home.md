@@ -73,9 +73,9 @@ This will install your helmchart into your cluster.
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_14.png)<br/>
 
 8. now go to your web browser and navigate to web-app home page through **`http://<worker-public-ip>:<nodeport>`** 
-<br/>
-### Note: 
-if you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/blob/83c4bb8e5877adc0c82301627325eb7c4805ce9e/icphelmchart/values.yaml#L15) than you can give 31000 as nodeport.<br/>
+
+### Note:
+<br/>If you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/blob/83c4bb8e5877adc0c82301627325eb7c4805ce9e/icphelmchart/values.yaml#L15) than you can give 31000 as nodeport.<br/>
 
 
 ## Deploy helm chart into ICP through dashboard
