@@ -50,25 +50,32 @@ service.internalPort && service.externalPort should be similar to port specified
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_10.png)
 
 ## Deploy helmchart into IBM private cluster
-1. goto your IBM Cloud dashboard and check the region in which you have created the cluster:<br/>
-![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_11.png)<br/>
+1. goto your **Resource List** --> **Kubernetes Clusters** --> click your created cluster.<br/>
+2. On the followed page you will be seeing below tab:<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20181217_67.png)<br/>
+Make sure to execute all steps specified here.</br>
+3. run `ibmcloud regions` to check the api endpoints of it:<br/>
+**`Name       Display name   `**
+**`au-syd     Sydney   `**
+**`jp-tok     Tokyo   `**
+**`eu-de      Frankfurt   `**
+**`eu-gb      London   `**
+**`us-south   Dallas   `**
+**`us-east    Washington DC`**<br/>
 
-2. run `bx regions` to check the api endpoints of it:<br/>
-![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_12.png)<br/>
+4. run `ibmcloud login -a https://api.<your_cluster_region_name>.bluemix.net`
 
-3. run `bx login <api-end-point>`
+5. run `ibmcloud cs clusters` to make sure you have successfully connected to your private cluster. Note down `<cluster-name>`
 
-4. run `bx cs clusters` to make sure you have successfully connected to your private cluster. Note down `<cluster-name>`
-
-5. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm install icphelmchart`.
+6. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm install icphelmchart`.
 This will install your helmchart into your cluster.
 
-6. To check the running status of helmchart run `kubectl get all|grep icphelmchart`<br/>
+7. To check the running status of helmchart run `kubectl get all|grep icphelmchart`<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_13.png)<br/>
 
      If your pod is not in running state than check the root cause of it by running `kubectl --tail=1000 logs <pod-id>`. For example in above screenshot i can see the logs by running `kubectl --tail=1000 logs icphelmchart-b8c8dbb45-bks8n`
 
-7. run `bx cs worker <cluster-name>` to check public and private ip of your cluster.<br/>
+7. run `ibmcloud cs workers <cluster-name>` to check public and private ip of your cluster.<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_14.png)<br/>
 
 8. now go to your web browser and navigate to web-app home page through `http://<worker-public-ip>:<nodeport>`
