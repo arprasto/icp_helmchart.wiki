@@ -55,13 +55,7 @@ service.internalPort && service.externalPort should be similar to port specified
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20181217_67.png)<br/>
 Make sure to execute all steps specified here.</br>
 3. run `ibmcloud regions` to check the api endpoints of it:<br/>
-**`Name       Display name   `**<br/>
-**`au-syd     Sydney   `**<br/>
-**`jp-tok     Tokyo   `**<br/>
-**`eu-de      Frankfurt   `**<br/>
-**`eu-gb      London   `**<br/>
-**`us-south   Dallas   `**<br/>
-**`us-east    Washington DC`**<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_12.png)<br/>
 
 4. run `ibmcloud login -a https://api.<your_cluster_region_name>.bluemix.net`
 
