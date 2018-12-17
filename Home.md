@@ -87,14 +87,14 @@ icp_helmchart/ <br/>
          |<br/>
          |_____ icphelmchart/            <------------- this dir is actual helm chart impl.<br/>
  
-2. cd to icp_helmchart and do `helm package icphelmchart`
+2. cd to icp_helmchart and do **`helm package icphelmchart`**
       this will build a `<helm-name>.tgz` file.
 3. mv <helm-name>.tgz to helmrepo/
  
 4. before next step publish your github repo where you want to push your helm chart. Publish your git repository by going through [this](https://docs.helm.sh/developing_charts/#github-pages-example) guide. for example in my case published directory is https://arprasto.github.io/icp_helmchart/helmrepo/
  
 5. now we need to create the index.yaml which will be used to integrate your own helm repo to your ICP. to do this go to your icp_helmchart/ dir and run below cmd:<br/>
-`helm repo index ./helmrepo --url http://<your-published-helm-repo-url-of-git>`<br/>
+**`helm repo index ./helmrepo --url http://<your-published-helm-repo-url-of-git>`**<br/>
  <br/>
        This will generate an index.yaml file inside your helmrepo/ directory.
  
@@ -107,26 +107,26 @@ icp_helmchart/ <br/>
 9. Catalog -> helm chart. Here you will see your helm chart published.
 
 ## Deploy helm chart into ICP through shell prompt
-1. `bx pr init`<br/>
+1. **`bx pr init`**<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_15.png)<br/>
 
-2. `bx pr login`<br/>
+2. **`bx pr login`**<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_16.png)<br/>
 
-3. `bx pr clusters` this will show the `<cluster-name>`<br/>
+3. **`bx pr clusters`** this will show the `<cluster-name>`<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_17.png)<br/>
 
-4. `bx pr cluster-config <cluster-name>` <br/>
+4. **`bx pr cluster-config <cluster-name>`** <br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_18.png)<br/>
 
-5. Add your helm repository using `helm repo add <alias-name> <published-repo-url>` <br/>
+5. Add your helm repository using **`helm repo add <alias-name> <published-repo-url>`** <br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_19.png)<br/>
 
-6. Update your helm repo to synch it with your ICP using `helm repo update` <br/>
+6. Update your helm repo to synch it with your ICP using **`helm repo update`** <br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_20.png)<br/>
 
-7. Now give a search to check if you can see your helm chart in local helm repo using `helm search <helm-chart-name>` <br/>
+7. Now give a search to check if you can see your helm chart in local helm repo using **`helm search <helm-chart-name>`** <br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180404_21.png)<br/>
   At this point you should be able to see your helmchart to be listed. If not please resync or check if your changes checked inn to git.
 
-8. you can now install your helm chart into your ICP cluster using `helm install <helm-chart-name>`
+8. you can now install your helm chart into your ICP cluster using **`helm install <helm-chart-name>`**
