@@ -45,7 +45,7 @@ in my case i have given arprasto/userinfoicphelmchart:v2
 ### note:
 service.internalPort && service.externalPort should be similar to port specified in app.py. [How it is co-related!!](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/)
 
-2. goto the [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `**helm --debug install icphelmchart --dry-run**` and check all values appeared properly as per [this](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/) document.<br/>
+2. goto the [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run **`helm --debug install icphelmchart --dry-run`** and check all values appeared properly as per [this](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/) document.<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_9.png)<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_10.png)
 
@@ -73,7 +73,8 @@ This will install your helmchart into your cluster.
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_14.png)<br/>
 
 8. now go to your web browser and navigate to web-app home page through **`http://<worker-public-ip>:<nodeport>`** 
-<br/>Note: if you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/blob/83c4bb8e5877adc0c82301627325eb7c4805ce9e/icphelmchart/values.yaml#L15) than you can give 31000 as nodeport.<br/>
+<br/>
+### Note: if you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/blob/83c4bb8e5877adc0c82301627325eb7c4805ce9e/icphelmchart/values.yaml#L15) than you can give 31000 as nodeport.<br/>
 
 
 ## Deploy helm chart into ICP through dashboard
