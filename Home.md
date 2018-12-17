@@ -8,7 +8,7 @@ We are not going to bind any Watson service here since it is private cloud which
 ## Prerequisite
 1. Install docker in your dev environment and create an account in [docker](http://docker.com)
 2. You must have private cluster either through ICP or on Public IBM Cluster. If you are new to ICP than first complete [this](https://www.ibm.com/cloud/garage/tutorials/cloudnative-microservices-cloud-private) short exercise  to get familiar with ICP. or else browse to your IBM Cloud catalog -> Containers -> [Kubernetes Service](https://cloud.ibm.com/containers-kubernetes/catalog/cluster). 
-3. Go through [this](https://cloud.ibm.com/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster. After completing this step you will be having **kubectl** and **ibmcloud** command configured.
+3. Go through [this](https://cloud.ibm.com/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster or alternatively refer [this](https://github.com/IBM-Cloud/ibm-cloud-developer-tools). After completing this step you will be having **kubectl** and **ibmcloud** command configured.
 4. (_this step is only for ICP users_) login to your ICP dashboard than Command Line Tools -> Cloud Private CLI. Download and install **bx pr** command.
 
 ## Build the Docker image
