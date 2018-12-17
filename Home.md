@@ -3,12 +3,12 @@
 In this blog we will discuss about how to transform your web-app to a helm chart which can be deployed on IBM Cloud Private(ICP) and/or also on private cluster.
 
 ### Note:
-We are not going to bind any Watson service here since it is private cloud which is hosted in your premises and not on public IBM Cluster. Therefore in case if you want to integrate any IBM Cloud service, you need to do that using conventional api call mechanism. For reference you can look into [this](https://github.com/arprasto/IBMPublicClusterHelmChart). Alternatively you need to bind the services to your cluster using [these](https://console.bluemix.net/docs/containers/cs_integrations.html#integrations) steps and update the [deployment.yaml](https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/templates/deployment.yaml) accordingly.
+We are not going to bind any Watson service here since it is private cloud which is hosted in your premises and not on public IBM Cluster. Therefore in case if you want to integrate any IBM Cloud service, you need to do that using conventional api call mechanism. For reference you can look into [this](https://github.com/arprasto/IBMPublicClusterHelmChart). Alternatively you need to bind the services to your cluster using [these](https://cloud.ibm.com/docs/containers/cs_integrations.html#integrations) steps and update the [deployment.yaml](https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/templates/deployment.yaml) accordingly.
 
 ## Prerequisite
 1. Install docker in your dev environment and create an account in [docker](http://docker.com)
-2. You must have private cluster either through ICP or on Public IBM Cluster. If you are new to ICP than first complete [this](https://www.ibm.com/cloud/garage/tutorials/cloudnative-microservices-cloud-private) short exercise  to get familiar with ICP. or else browse to your IBM Cloud dashboard -> Containers -> [create cluster](https://console.bluemix.net/containers-kubernetes/catalog/cluster/create). 
-3. Go through [this](https://console.bluemix.net/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster. After completing this step you will be having **kubectl** and **bx** command configured.
+2. You must have private cluster either through ICP or on Public IBM Cluster. If you are new to ICP than first complete [this](https://www.ibm.com/cloud/garage/tutorials/cloudnative-microservices-cloud-private) short exercise  to get familiar with ICP. or else browse to your IBM Cloud catalog -> Containers -> [Kubernetes Service](https://cloud.ibm.com/containers-kubernetes/catalog/cluster). 
+3. Go through [this](https://cloud.ibm.com/docs/containers/cs_tutorials.html#cs_cluster_tutorial) tutorial to setup cli and to create private cluster. After completing this step you will be having **kubectl** and **ibmcloud** command configured.
 4. (_this step is only for ICP users_) login to your ICP dashboard than Command Line Tools -> Cloud Private CLI. Download and install **bx pr** command.
 
 ## Build the Docker image
