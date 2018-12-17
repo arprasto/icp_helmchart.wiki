@@ -28,10 +28,10 @@ icp_helmchart<br/>
     Here app.py runs a simple Flask based web-app with port as 6111.
 
 2. First build the docker image and push it to public/private docker repository from where it should be pulled without any issue. To build the docker image checkout this git repository and goto icp_helmchart. Execute below command:
-`docker image build -t <docker_username>/<docker-image-name>:<docker-image-tag> .`
-in my case i have given arprasto/userinfoicphelmchart:v1
+`**docker image build -t <docker_username>/<docker-image-name>:<docker-image-tag> .**`
+in my case i have given arprasto/userinfoicphelmchart:v2
 
-3. push locally built docker image to docker cloud repo using `docker push <docker_username>/<docker-image-name>:<tag>`
+3. push locally built docker image to docker cloud repo using `**docker push <docker_username>/<docker-image-name>:<tag>**`
 
 ## Prepare the Helm chart
 1. Update below properties in [values.yaml](https://github.com/arprasto/icp_helmchart/blob/master/icphelmchart/values.yaml) file:
@@ -45,7 +45,7 @@ in my case i have given arprasto/userinfoicphelmchart:v1
 ### note:
 service.internalPort && service.externalPort should be similar to port specified in app.py. [How it is co-related!!](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/)
 
-2. goto the [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm --debug install icphelmchart --dry-run` and check all values appeared properly as per [this](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/) document.<br/>
+2. goto the [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `**helm --debug install icphelmchart --dry-run**` and check all values appeared properly as per [this](https://v1-9.docs.kubernetes.io/docs/concepts/services-networking/connect-applications-service/) document.<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_9.png)<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_10.png)
 
@@ -61,18 +61,19 @@ Make sure to execute all steps specified here.</br>
 
 5. run `ibmcloud cs clusters` to make sure you have successfully connected to your private cluster. Note down `<cluster-name>`
 
-6. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `helm install icphelmchart`.
+6. goto [icp_helmchart](https://github.com/arprasto/icp_helmchart) directory and run `**helm install icphelmchart**`.
 This will install your helmchart into your cluster.
 
-7. To check the running status of helmchart run `kubectl get all|grep icphelmchart`<br/>
+7. To check the running status of helmchart run `**kubectl get all|grep icphelmchart**`<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_13.png)<br/>
 
-     If your pod is not in running state than check the root cause of it by running `kubectl --tail=1000 logs <pod-id>`. For example in above screenshot i can see the logs by running `kubectl --tail=1000 logs icphelmchart-b8c8dbb45-bks8n`
+     If your pod is not in running state than check the root cause of it by running `**kubectl --tail=1000 logs <pod-id>**`. For example in above screenshot i can see the logs by running `kubectl --tail=1000 logs icphelmchart-7b8dcd9685-p628p`
 
-7. run `ibmcloud cs workers <cluster-name>` to check public and private ip of your cluster.<br/>
+7. run `**ibmcloud cs workers <cluster-name>**` to check public and private ip of your cluster.<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20180403_14.png)<br/>
 
-8. now go to your web browser and navigate to web-app home page through `http://<worker-public-ip>:<nodeport>`
+8. now go to your web browser and navigate to web-app home page through `**http://<worker-public-ip>:<nodeport>**` 
+<br/>Note: if you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/blob/83c4bb8e5877adc0c82301627325eb7c4805ce9e/icphelmchart/values.yaml#L15) than you can give 31000 as nodeport.<br/>
 
 
 ## Deploy helm chart into ICP through dashboard
