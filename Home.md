@@ -12,20 +12,10 @@ We are not going to bind any Watson service here since it is private cloud which
 4. (_this step is only for ICP users_) login to your ICP dashboard than Command Line Tools -> Cloud Private CLI. Download and install **cloudcli pr** command.
 
 ## Build the Docker image
-1. First create your web-app and create Docker file in same directory. For example please check [icp_helmchart](https://github.com/arprasto/icp_helmchart) dir which contains Dockerfile and application dependent contents.
+1. First create your web-app and create Docker file in same directory.<br/>_For example please check_ [icp_helmchart](https://github.com/arprasto/icp_helmchart) _dir as shown below which contains Dockerfile and application dependent contents._<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20181220_75.png)<br/>
 
-icp_helmchart<br/>
-      |<br/>
-      |______templates/<br/>
-      |<br/>
-      |______Dockerfile<br/>
-      |<br/>
-      |______app.py<br/>
-      |<br/>
-      |______requirements.txt<br/>
-      .<br/>
-      .<br/>
-    Here app.py runs a simple Flask based web-app with port as 6111.
+    Here app.py runs a simple Flask based web-app on port 6111.
 
 2. First build the docker image and push it to public/private docker repository from where it should be pulled without any issue. To build the docker image checkout this git repository and goto icp_helmchart. Execute below command:
 **`docker image build -t <docker_username>/<docker-image-name>:<docker-image-tag> .`**
@@ -79,14 +69,9 @@ _If you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/bl
 
 
 ## Deploy helm chart into ICP through dashboard
-1. goto your parent directory one before helming directory
+1. goto your parent directory one before helming directory,<br/>
 for example in my case
- 
-icp_helmchart/ <br/>
-         |<br/>
-         |_____ helmrepo/        <------------ this dir will contain helm package and index.yaml <br/>
-         |<br/>
-         |_____ icphelmchart/            <------------- this dir is actual helm chart impl.<br/>
+![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20181220_78.png)<br/>
  
 2. cd to icp_helmchart and do **`helm package icphelmchart`**
       this will build a `<helm-name>.tgz` file.
