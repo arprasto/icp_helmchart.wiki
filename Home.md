@@ -70,10 +70,10 @@ _If you have not changed [nodeport](https://github.com/arprasto/icp_helmchart/bl
 
 ## Deploy helm chart into ICP through dashboard
 1. goto your parent directory one before helming directory,<br/>
-for example in my case
+for example in my case<br/>
 ![](https://github.com/arprasto/icp_helmchart/blob/master/__images__/Snip20181220_78.png)<br/>
  
-2. cd to icp_helmchart and do **`helm package icphelmchart`**
+2. **`cd icp_helmchart`** and do **`helm package icphelmchart`**
       this will build a `<helm-name>.tgz` file.
 3. mv <helm-name>.tgz to helmrepo/
  
